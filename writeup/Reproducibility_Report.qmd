@@ -10,16 +10,13 @@ editor_options:
   chunk_output_type: inline
 ---
 
-<!-- Reproducibility reports should all use this template to standardize reporting across projects. These reports will be public supplementary materials that accompany the summary report(s) of the aggregate results. -->
-
 ## Introduction
 
 Tim Sainburg's 2025 paper includes a breadth of modern techniques and analysis used in the Gentner Lab, making it a useful paper to simulate in order to familiarize myself with relevant concepts and data. I will be simulating behavioral data from a two-alternative choice task (2AC) where the choices are modulated by the reliabilty of an auditory primer cue. My main analysis goal is to find a significant difference in the population psychometric curve inflection points for decision making based on the reliability of the primer cue. This simulation will engage my interest in sensory systems while allowing me to work with real data and get experience analyzing it. 
 
-For this project, I will need to simulate a new data set, clean it to calculate the necessary analytic points (such as change in inflection point), create a linear mixed effects model, and create a 2 distribution histogram (figure 3e in the original paper). I will be aiming to replicate analysis with statistics similar to those reported in the paper (β = −11.12, s.e.m. = 1.158,
-z = −9.6, P < 0.001) I believe that this will be an adequate challenge because it is a large dataset, and I do not have any experience with linear mixed effects models. I will need to ensure that I am cleaning and analyzing such a large dataset accurately and take the necessary steps to understand linear mixed effects models. Another challenge will be choosing simulation parameters that accuratley model the behavioral data. Although the data is not available in this paper, it is available in another paper (Gorman et al 2026) that analyzes the same dataset, making it easier to simulate an accurate representation of the data. 
+For this project, I will simulate a new data set, clean it to calculate the necessary analytic statistics (such as change in inflection point), use the statistics to simulate a new dataset, run a linear mixed effects model, create a 2 distribution histogram (figure 3e in the original paper), and create a scatter plot. I will be aiming to replicate analysis with statistics similar to those reported in the paper (β = −11.12, s.e.m. = 1.158, z = −9.6, P < 0.001). I believe that this will be an adequate challenge because it is a large dataset, and I do not have any experience with linear mixed effects models. I will need to ensure that I am cleaning and analyzing such a large dataset accurately and take the necessary steps to understand linear mixed effects models. Another challenge will be choosing simulation parameters that accurately model the behavioral data. The data is available on Zenodo, making it possible to simulate an accurate representation of the data. 
 
-Learning Goals: My main goal is to re-familiarize myself with data analysis in R. I have used the language a few times for smaller projects, but without consistent use, I stil do not feel confident in my programming abilities. Although I anticipate challenges due to my inexperience, my conceptual understanding of the data, paper, and general programming knowledge make the scope of this project feasible for me. I also want to use this project as an opportunity to gain a greater understanding of linear mixed effects models, what they can tell us, and how to use them. 
+Learning Goals: My main goal is to re-familiarize myself with data analysis in R. I have used the language a few times for smaller projects, but without consistent use, I still do not feel confident in my programming abilities. Although I anticipate challenges due to my inexperience, my conceptual understanding of the data, paper, and general programming knowledge make the scope of this project feasible for me. I also want to use this project as an opportunity to gain a greater understanding of linear mixed effects models, what they can tell us, and how to use them. 
 
 
 ### Links
@@ -28,31 +25,21 @@ Project repository: https://github.com/willhammond03/sainburg2026.git
 
 Original paper: https://doi.org/10.1038/s41593-025-01899-1 
 
-Github repository for paper with accessible data: https://github.com/juliagorman/anticipatory_geometry_paper.git
+Data: https://zenodo.org/records/7363595
 
 ## Methods
 
 ### Description of the steps required to reproduce the results
 
-To reproduce the key result from this study, I will first need to change the data into a usable form. The pickle files need to be converted into files that R can use and stored in the repository instead of a local machine. I will need to create a data frame from these individual data files, and this data frame will benefit from being cleaned to remove extraneous variables. I will need to keep the "cue prob," "correct," "interpolation point," and other values that I will need to discuss with the author to reduce ambiguity. After cleaning, I will need to simulate new data based on the parameters of the real data. I will keep experimental values the same, and only change response values based on parameters observed in the original data. After simulating, I will make a new dataframe for the the dual histogram from figure 3e. This figure is strictly for interpretation purposes and does not have associated statistical tests. Axes in the paper are imprecise, so confirmation of replication will need to be done visually. Interpolation is defined as the degree of the model generated mixture of auditory stimuli based on the 128 syllable continuum. Next, I will make a data frame to recreate figure 3f, including probability of accurate cue and inflection value. This visualization includes individual trial data, averaged individual data, averaged population data, and standard population level error. I will need to design a pipeline to include these statistics. I will need to fit a trendline using a linear mixed effects model. The model tests psychometric inflection point changing as a result of the main effect of cue probability while accounting for random effects of subject and cue response per subject. I plan on calculating the same statistics from the linear mixed effects model that are reported in the paper: cue probability: β = −11.12, s.e.m. = 1.158, z = −9.6, P < 0.001. 
+To reproduce the key result from this study, I will first need to change the data into a usable form. The pickle files need to be converted into files that R can use and store in the repository instead of a local machine. I will need to create a data frame from these individual data files, and this data frame will benefit from being cleaned to remove extraneous variables. I will need to keep the "cue prob," "correct," "interpolation point," and other values that I will need to discuss with the author to reduce ambiguity. After cleaning, I will simulate new data based on the parameters of the real data. I will keep experimental values the same, and only change response values based on parameters observed in the original data. After simulating, I will make a new dataframe for the the dual histogram from figure 3e. This figure is strictly for interpretation purposes and does not have associated statistical tests. Axes in the paper are imprecise, so confirmation of replication will need to be done visually. Interpolation is defined as the degree of the model generated mixture of auditory stimuli based on the 128 syllable continuum. Next, I will make a data frame to recreate figure 3f, including probability of accurate cue and inflection value. This visualization includes individual trial data, averaged individual data, averaged population data, and standard population level error. I will need to design a pipeline to include these statistics. I will need to fit a trendline using a linear mixed effects model. The model tests psychometric inflection point changing as a result of the main effect of cue probability while accounting for random effects of subject and cue response per subject. I plan on calculating the same statistics from the linear mixed effects model that are reported in the paper: cue probability: β = −11.12, s.e.m. = 1.158, z = −9.6, P < 0.001. 
 
 ### Differences from original study
 
 The original study runs these analyses and visualizations in Python, meaning that I will need to rebuild the code for it to fit into my analysis in R. I anticipate that this difference may change the appearance and aesthetics of my data visualizations, but I do not anticipate it significantly changing the statistical values returned. Running a simulation introduces structured variation, so I anticipate values in my figures and statistics to look slightly different, but not to an extent that alters the findings to a significant degree. The large effect size and the small p-value lead me to believe that simulating the data will not significantly change the statistical returns. 
 
-## Project Progress Check 1
-
 ### Measure of success
 
-I will measure success by comparing the simulated β to the original confidence interval. Additionally, I will analyze the extent to which a shift could occur if the bird was not influenced by the prior cue.  
-
-
-### Pipeline progress
-
-Earlier in this report, you described the steps necessary to reproduce the key result(s) of this study. Please describe your progress on each of these steps (e.g., data preprocessing, model fitting, model evaluation).
-
-Right now, I have roughly recreated the 3 figures from the paper I am replicating. I am still working out some differences between the figures in the paper and my replications. I will also need to run a linear mixed effects model to replicate the reported effect size in the paper. After these steps, I will need to create a simulated dataset without the reported main effect to see the differences in the figures and statistics. There is still a lot of work to be done, but having a functioning data pipeline that recreates the targeted figures is a big step forward. 
-
+I will measure success by comparing the simulated β and p-value to the original confidence interval. Additionally, I will analyze the extent to which a shift could occur if the bird was not influenced by the prior cue (null effect).  
 
 ## Results
 
@@ -571,7 +558,7 @@ n_sims <- 200
 
 sims <- map(seq_len(n_sims),
             \(i) recover_effect(simulate_cells(cells, morph_pars, beta_true, sd_u_sim)),
-            .progress = TRUE) |>
+            .progress = interactive()) |>
   list_rbind() |>
   mutate(sim = row_number())
 
@@ -589,6 +576,8 @@ sims |>
 write_csv(sims, here("data", "clean", "simulation_results_sd_u_1.25.csv"))
 
 ```
+### Exploratory analyses
+
 ```{r}
 #simulate null hypothesis dataset (bird variation remains)
 
@@ -599,7 +588,7 @@ n_sims <- 200
 
 sims_null <- map(seq_len(n_sims),
                  \(i) recover_effect(simulate_cells(cells, morph_pars, beta = 0, sd_u = sd_u_sim)),
-                 .progress = TRUE) |>
+                 .progress = interactive()) |>
   list_rbind() |>
   mutate(sim = row_number())
 
@@ -800,7 +789,7 @@ p <- ggplot() +
   geom_text(data = stat_labels,
             aes(x = 0.08, y = Inf, label = label),
             hjust = 0, vjust = 1.3, size = 3.5, inherit.aes = FALSE) +
-  facet_wrap(~ dataset, ncol = 1) +
+  facet_wrap(~ dataset, nrow = 1) +
   scale_color_manual(values = cue_colors, guide = "none") +
   scale_x_continuous(breaks = c(0.2, 0.4, 0.6, 0.8)) +
   coord_cartesian(xlim = c(0.05, 0.95)) +
@@ -883,29 +872,31 @@ pl <- ggplot(delta, aes(x = delta_inflection,
 print(pl)
 ```
 
-*Side-by-side graph with original graph is ideal here*
 
-### Exploratory analyses
-
-Any follow-up analyses desired (not required).  
 
 ## Discussion
 
-## Questions for 11/17 deadline
+### Summary of Reproduction Attempt
+
+The simulated data matches the reported data due to the key statistics falling within reasonable ranges of the papers values. The simulation yielded an effect size of -11.84 compared to the papers -11.12, an r squared of 0.199 compared to .215, and a p-value of 8.4e-57 compared to 1e-52. The similar magnitudes of these key statistics support the findings in the paper that decision boundaries shift as a function of expectations. The simulation of the null effect further proves the difference between random chance and the trends seen in the data. This report has successfully reproduced Sainburg 2025. 
+
+### Commentary
+
 What assumptions does your generative model make about participant behavior, and which aspects of the real experiment does it simplify or omit?
 
-The biggest assumption my generative model makes is that there is variation in bird level behavior similar to the variation from the original sample size. Although this experiment has a lot of data points from a lot of trials, 20 birds still isn't a lot. There could feasibly be a different spread of variation in behavior with even just a few birds behaving differently, leading to different parameters in the simulation, but this simulation only assumes the variation present in the experimental sample. The variation is also all bound in the sd_u value which is SD of the inflection shift. In the 3b plot, the logistic curve has parameters other than inflection point that also shift (intercepts, slope), but the simulation only changes the response based on inflection point shift. 
+The biggest assumption my generative model makes is that there is variation in bird level behavior similar to the variation from the original sample. Although this experiment has a lot of data points from a lot of trials, 20 birds still isn't a lot. There could feasibly be a different spread of variation in behavior with even just a few birds behaving differently, leading to different parameters in the simulation, but my simulation only assumes the variation present in the experimental sample. The variation is also all bound in the sd_u value which is SD of the inflection shift. In the 3b plot, the logistic curve has parameters other than inflection point that also shift (intercepts, slope), but the simulation only changes the response based on inflection point shift. 
+
+
+Show how your simulated dataset flows through your planned analysis pipeline. Does this recover any mismatches or bugs?
+
+The analysis pipeline recreates figures and statistics from the paper using real data before running the simulated data through the same pipeline. I made sure the real data accurately reflected the findings in the paper before continuing on to make sure I could draw accurate conclusions from my simulations. This process includes cleaning, fitting psychometric curves, plotting figures, and running the linear mixed effects model. Simulations for both the null hypothesis and the reported main effect both run through the same pipeline used for the paper recreations. The only distinct mismatch is the r squared value which appears to be a reporting error in the paper. The reported r squared in the paper is 0.446 while mine is 0.215, although the data and statistics suggest that the authors meant to label 0.446 as r, meaning r squared would be 0.199 which is comparable to my 0.215. I have not looked through the authors code to confirm this error. 
+
 
 Identify one insight your simulation gave you about the strengths or limitations of the original experimental design.
 
 Working with the data gave me a greater appreciation for the passive data collection aspect of the experimental design. In the past, I have had to run time intensive behavioral trials where I needed to be in the room to facilitate trials, but that wouldn't be feasible for a dataset of this size. A real strength of this design is the vast quantities of behavioral data that can be generated when a behavioral apparatus is set up to run trials without the presence of a researcher. This collection process that generates so much data allows for strong conclusions to be drawn about the experimental factors that influence behavior due to large sample sizes and trends across birds. 
 
-Remaining steps: simulate another dataset absent of the main effect for comparison, plot this null dataset for easy comparison
 
-### Summary of Reproduction Attempt
+How would this simulation help you design a follow-up experiment with a similar paradigm?
 
-Open the discussion section with a paragraph summarizing the primary result from the key analysis and assess whether you successfully reproduced it, partially reproduced it, or failed to reproduce it.  
-
-### Commentary
-
-Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis of the dataset, (b) assessment of the meaning of the successful or unsuccessful reproducibility attempt - e.g., for a failure to reproduce the original findings, are the differences between original and present analyses ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the reproducibility attempt (if you contacted them).  None of these need to be long.
+This simulation helps to establish the strength of the main effect, inflection shift as a function of cue reliability. The simulation of the main effect provides effect sizes p-values, and r squared values consistent with those in the paper. The null hypothesis simulation provides further support for the presence and strength of the main effect by providing compelling visual comparisons and statistical differences. With so much support for the main effect in this simulation, I would design a follow up experiment that uses similar operant conditioning principles with a different stimuli set to see if this large effect size is still present in differently structured auditory stimuli.  
